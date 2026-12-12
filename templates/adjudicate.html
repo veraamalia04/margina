@@ -1,0 +1,16 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">Keputusan akhir, {{.Data.R.Code}}</h1><a class="btn alt sm" href="/dosen/assignments/{{.Data.A.ID}}/responses">Kembali ke daftar</a></div>
+<p class="lead">Hanya indikator yang skornya berbeda antarpenilai yang muncul. Skor yang kamu pilih menjadi data acuan.</p>
+{{if .Data.Rows}}
+<form method="post" action="/dosen/responses/{{.Data.R.ID}}/adjudicate" class="stack" data-busy>
+  {{template "csrf" .CSRF}}
+  {{range .Data.Rows}}{{$id := .Ind.ID}}{{$cur := .Cur}}<fieldset>
+    <legend>{{.Ind.Name}}</legend>
+    <div class="small muted">{{range .Humans}}{{.Rater}} memberi {{.Level}}. {{end}}</div>
+    {{range $i, $d := .Ind.Levels}}<label class="choice l{{$i}}"><input type="radio" name="level_{{$id}}" value="{{$i}}" {{if eq $cur $i}}checked{{end}}><span><b>{{$i}}.</b> {{$d}}</span></label>{{end}}
+    <label class="f" style="margin-top:8px">Alasan keputusan <span class="hint">boleh dikosongkan</span><input name="note_{{$id}}" value="{{with .Final}}{{.Note}}{{end}}"></label>
+  </fieldset>{{end}}
+  <div><button class="btn">Simpan keputusan</button></div>
+</form>
+{{else}}<div class="slip ok">Semua penilai sepakat di respons ini, jadi tidak ada yang perlu diputuskan.</div>{{end}}
+{{end}}

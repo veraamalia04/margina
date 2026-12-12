@@ -1,0 +1,19 @@
+{{define "content"}}
+<h1 class="title">{{.Data.A.Title}}</h1>
+{{template "atabs" dict "ID" .Data.A.ID "On" "respons"}}
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Kode</th><th>Dikirim</th><th>Analisis sistem</th><th>Penilaianmu</th><th>Keputusan akhir</th><th></th></tr></thead>
+<tbody>
+{{range .Data.Rows}}<tr>
+  <td class="nowrap"><b>{{.R.Code}}</b></td>
+  <td class="nowrap">{{tanggal .R.SubmittedAt}}</td>
+  <td>{{if .Analyzed}}<span class="chip ok">sudah</span>{{else}}<span class="chip warn">belum</span>{{end}}</td>
+  <td class="nowrap">{{if eq .Mine $.Data.NInd}}<span class="chip ok">lengkap</span>{{else}}<span class="chip gray">{{.Mine}} dari {{$.Data.NInd}}</span>{{end}}</td>
+  <td>{{if .Pending}}<span class="chip warn">{{.Pending}} indikator menunggu</span>{{else}}<span class="muted">tidak ada</span>{{end}}</td>
+  <td class="nowrap" style="text-align:right">
+    <a class="btn sm" href="/dosen/responses/{{.R.ID}}/rate">Nilai</a>
+    <a class="btn alt sm" href="/dosen/responses/{{.R.ID}}">Hasil sistem</a>
+    {{if .Pending}}<a class="btn alt sm" href="/dosen/responses/{{.R.ID}}/adjudicate">Putuskan</a>{{end}}
+  </td></tr>{{else}}<tr><td colspan="6" class="muted">Belum ada respons. Respons muncul di sini setelah mahasiswa mengirim jawaban.</td></tr>{{end}}
+</tbody></table></div>
+{{end}}

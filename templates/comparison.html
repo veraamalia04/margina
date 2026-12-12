@@ -1,0 +1,49 @@
+{{define "metrics"}}
+<div class="grid g4">
+  <div class="metric"><div class="small muted">Pasangan data</div><div class="big-n">{{.N}}</div></div>
+  <div class="metric"><div class="small muted">Kappa berbobot</div><div class="big-n">{{if .HasKappa}}{{dec .Kappa}}{{else}}n/a{{end}}</div></div>
+  <div class="metric"><div class="small muted">Sama persis</div><div class="big-n">{{if .HasExact}}{{pct .Exact}}{{else}}n/a{{end}}</div></div>
+  <div class="metric"><div class="small muted">Selisih paling banyak 1 tingkat</div><div class="big-n">{{if .HasAdj}}{{pct .Adjacent}}{{else}}n/a{{end}}</div></div>
+</div>
+<div class="grid g2" style="margin-top:var(--baris)">
+  <div><h3>Matriks konfusi</h3><p class="small muted">Baris adalah acuan, kolom adalah sistem.</p>
+    <table class="cm"><tr><th></th><th>sistem 0</th><th>sistem 1</th><th>sistem 2</th></tr>
+    {{range $i, $row := .Confu}}<tr><th>acuan {{$i}}</th>{{range $j, $v := $row}}<td class="{{if eq $i $j}}d{{else if $v}}o{{else}}z{{end}}">{{$v}}</td>{{end}}</tr>{{end}}</table></div>
+  <div class="scroll"><h3>Presisi, recall, dan F1</h3>
+    <table class="tbl"><thead><tr><th>Tingkat</th><th class="num">Presisi</th><th class="num">Recall</th><th class="num">F1</th><th class="num">n</th></tr></thead><tbody>
+    {{range $i, $c := .Report.Classes}}<tr><td><b>{{$i}}</b></td>
+      <td class="num">{{if $c.HasP}}{{dec $c.Precision}}{{else}}n/a{{end}}</td><td class="num">{{if $c.HasR}}{{dec $c.Recall}}{{else}}n/a{{end}}</td><td class="num">{{if $c.HasF}}{{dec $c.F1}}{{else}}n/a{{end}}</td><td class="num">{{$c.Support}}</td></tr>{{end}}
+    <tr><td><b>F1 makro</b></td><td colspan="4" class="num"><b>{{if .Report.HasF1}}{{dec .Report.MacroF1}}{{else}}n/a{{end}}</b></td></tr>
+    </tbody></table></div>
+</div>
+{{end}}
+
+{{define "content"}}
+<h1 class="title">{{.Data.A.Title}}</h1>
+{{template "atabs" dict "ID" .Data.A.ID "On" "banding"}}
+<p class="lead">Halaman untuk peneliti: seberapa dekat skor sistem dengan data acuan, yaitu hasil penilaian dosen.</p>
+{{if .Data.Pending}}<div class="slip warn" style="margin-bottom:var(--baris)">{{.Data.Pending}} butir masih menunggu keputusan akhir dan belum ikut dihitung.</div>{{end}}
+{{if .Data.NoPairs}}<div class="slip">Belum ada data acuan. Nilai respons dulu (minimal dua dosen), lalu putuskan bila ada perbedaan.</div>{{else}}
+<section><h2>Sistem dibandingkan dengan acuan</h2>
+{{template "metrics" .Data.Overall}}</section>
+<section class="sec"><h2>Per indikator</h2>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Indikator</th><th class="num">n</th><th class="num">Kappa</th><th class="num">Persis</th><th class="num">Selisih paling banyak 1</th><th class="num">F1 makro</th></tr></thead><tbody>
+{{range .Data.PerInd}}<tr><td>{{.Name}}</td><td class="num">{{.M.N}}</td>
+<td class="num">{{if .M.HasKappa}}{{dec .M.Kappa}}{{else}}n/a{{end}}</td><td class="num">{{if .M.HasExact}}{{pct .M.Exact}}{{else}}n/a{{end}}</td>
+<td class="num">{{if .M.HasAdj}}{{pct .M.Adjacent}}{{else}}n/a{{end}}</td><td class="num">{{if .M.Report.HasF1}}{{dec .M.Report.MacroF1}}{{else}}n/a{{end}}</td></tr>{{end}}
+</tbody></table></div></section>
+{{end}}
+
+<section class="sec"><h2>Kesepakatan antar dosen</h2>
+<p class="lead">Batas atas yang masuk akal: sistem tidak bisa diharapkan lebih sepakat dengan dosen daripada antar dosen sendiri.</p>
+{{if .Data.Inter.N}}{{template "metrics" .Data.Inter}}{{else}}<div class="muted">Belum ada butir yang dinilai oleh dua penilai.</div>{{end}}</section>
+
+<section class="sec"><h2>Daftar kesalahan sistem</h2>
+<p class="lead">Rata-rata panjang respons: {{if .Data.HasDiff}}{{.Data.AvgDiff}}{{else}}-{{end}} karakter saat sistem berbeda dari acuan, {{if .Data.HasSame}}{{.Data.AvgSame}}{{else}}-{{end}} karakter saat sama.</p>
+<div class="scroll"><table class="tbl">
+<thead><tr><th>Kode</th><th>Indikator</th><th class="num">Acuan</th><th class="num">Sistem</th><th>Bukti sistem</th><th></th></tr></thead><tbody>
+{{range .Data.Diff}}<tr><td class="nowrap">{{.Code}}</td><td>{{.IndName}}</td><td class="num">{{.Ref}}</td><td class="num">{{.Sys}}</td><td class="muted small">{{.Evidence}}</td><td><a class="btn alt sm" href="/dosen/responses/{{.RespID}}">Buka</a></td></tr>
+{{else}}<tr><td colspan="6" class="muted">Tidak ada selisih.</td></tr>{{end}}
+</tbody></table></div></section>
+{{end}}

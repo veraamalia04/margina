@@ -1,0 +1,11 @@
+{{define "content"}}
+<h1 class="title">Tugas</h1>
+<div class="list">
+{{range .Data}}<div class="item">
+  <div><span class="t">{{.A.Title}}</span>{{if .A.Description}}<div class="small muted">{{.A.Description}}</div>{{end}}</div>
+  {{if .ResponseID}}<a class="btn alt sm" href="/mahasiswa/responses/{{.ResponseID}}">Lihat hasil</a>
+  {{else if .Ready}}<a class="btn sm" href="/mahasiswa/assignments/{{.A.ID}}">Kerjakan</a>
+  {{else}}<span class="chip gray">Belum dibuka dosen</span>{{end}}
+</div>{{else}}<div>Belum ada tugas dari dosen.</div>{{end}}
+</div>
+{{end}}

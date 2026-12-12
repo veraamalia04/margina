@@ -1,0 +1,43 @@
+{{define "content"}}
+<div class="spread">
+  <section class="hal kiri" aria-hidden="true">
+    <div class="pcw" style="left:56%;top:128px;width:37%;height:210px;transform:rotate(3deg)"><div class="pc sb-b lav"></div></div>
+    <div class="pcw" style="left:6%;top:30px;width:76%;height:252px;transform:rotate(-1.2deg)"><div class="pc sb-a foto"><svg class="ph"><use href="#p-awan"/></svg></div></div>
+    <i class="washi" style="left:-10px;top:96px;width:120px;transform:rotate(-82deg)"></i>
+    <i class="washi w2" style="left:64%;top:118px;width:104px;transform:rotate(3deg)"></i>
+    <p class="quote" style="left:53%;top:352px;width:42%">boleh ragu,<br>boleh bertanya,<br>periksa dulu,<br><b>baru percaya.</b><small>catatan di pinggir</small></p>
+    <div class="pcw" style="left:5%;top:332px;width:37%;height:250px;transform:rotate(1deg)"><div class="pc sb-c foto"><svg class="ph"><use href="#p-kota"/></svg></div></div>
+    <i class="washi w2" style="left:3%;top:322px;width:74px;transform:rotate(-7deg)"></i>
+    <div class="pcw" style="left:30%;top:560px;width:42%;height:112px;transform:rotate(-1.8deg)"><div class="pc sb-d gingham"></div></div>
+    <i class="washi" style="left:67%;top:612px;width:130px;transform:rotate(86deg)"></i>
+    <svg class="st" style="left:78%;top:592px;width:66px;height:66px;transform:rotate(12deg)"><use href="#kupu"/></svg>
+    <svg class="st" style="left:41%;top:326px;width:40px;height:40px;transform:rotate(-14deg)"><use href="#bintang"/></svg>
+  </section>
+  <section class="hal kanan">
+    <div class="atas" aria-hidden="true">
+      <div class="pcw" style="left:30%;top:42px;width:16%;height:194px;transform:rotate(2deg)"><div class="pc sb-b lav"></div></div>
+      <div class="pcw" style="left:3%;top:20px;width:35%;height:222px;transform:rotate(-1.5deg)"><div class="pc sb-d foto"><svg class="ph"><use href="#p-gunung"/></svg></div></div>
+      <i class="washi" style="left:1%;top:6px;width:42%;transform:rotate(-1deg)"></i>
+      <div class="blob" style="position:absolute;left:68%;top:0;width:104px;height:86px;transform:rotate(-7deg)">semangat!</div>
+      <div class="pcw" style="left:50%;top:84px;width:44%;height:112px;transform:rotate(-2deg)"><div class="pc sb-a halo"><b>Halo!</b><svg viewBox="0 0 92 12"><path d="M2 7q9-8 18 0t18 0 18 0 18 0 14-2" fill="none" stroke="#f1cf55" stroke-width="3.2" stroke-linecap="round"/></svg></div></div>
+      <svg class="st" style="left:83%;top:182px;width:60px;height:60px;transform:rotate(12deg)"><use href="#kupu"/></svg>
+      <svg class="st" style="left:47%;top:210px;width:36px;height:36px;transform:rotate(-12deg)"><use href="#bintang"/></svg>
+    </div>
+    <div class="pcw inflow formkartu">
+      <div class="pc sb-c">
+        <div class="tulis muted" style="font-size:1.1rem">jurnal latihan berpikir kritis</div>
+        <h1>Margina</h1>
+        <p class="muted" style="margin-bottom:var(--baris)">Latihan memeriksa jawaban AI sebelum mempercayainya.</p>
+        {{with .Data.Error}}<div class="errors" role="alert">{{.}}</div>{{end}}
+        <form method="post" action="/login" class="stack">
+          <label class="f">Email<input name="email" type="email" value="{{.Data.Email}}" autofocus autocomplete="username"></label>
+          <label class="f">Kata sandi<input name="password" type="password" autocomplete="current-password"></label>
+          <button class="btn">Masuk</button>
+        </form>
+        <p class="small muted" style="margin:var(--baris) 0 0">Akun demo: admin@vera.test, dosen@vera.test, mhs01@vera.test. Kata sandi semuanya: password.</p>
+      </div>
+      <i class="washi w3" style="left:50%;top:-12px;width:104px;margin-left:-52px;transform:rotate(-3deg)"></i>
+    </div>
+  </section>
+</div>
+{{end}}

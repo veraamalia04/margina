@@ -1,0 +1,18 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">Hasil sistem, {{.Data.R.Code}}</h1><a class="btn alt sm" href="/dosen/assignments/{{.Data.A.ID}}/responses">Kembali ke daftar</a></div>
+<p class="lead">Stabilo kuning menandai bukti tingkat 1, hijau tingkat 2. Huruf di lingkaran menunjuk aspeknya.</p>
+<div class="paper">{{highlight .Data.R.Content .Data.R.Analyses .Data.A.Indicators}}</div>
+<form method="post" action="/dosen/responses/{{.Data.R.ID}}/reanalyze" style="margin:var(--baris) 0 0">{{template "csrf" .CSRF}}<button class="btn alt sm">Analisis ulang respons ini</button></form>
+<div class="list sec">
+{{range .Data.Rows}}<div>
+  <div class="row between"><h3><span class="tg big">{{tag $.Data.A.Indicators .Ind.ID}}</span> {{.Ind.Name}}</h3>
+  {{with .Analysis}}<span class="chip l{{.Level}}">{{.Level}}, {{levelLabel .Level}}</span>{{else}}<span class="chip gray">belum dianalisis</span>{{end}}</div>
+  {{with .Analysis}}
+    <div class="small muted">Kemiripan dengan tingkat 1: {{dec .Score1}}. Dengan tingkat 2: {{dec .Score2}}. Model {{.Version}}.</div>
+    {{if .Evidence}}<div class="slip" style="margin-top:6px">{{.Evidence}}</div>{{end}}
+  {{end}}
+  <div class="small" style="margin-top:6px">Penilai: {{range .Humans}}<span class="chip gray">{{.Rater}} memberi {{.Level}}</span> {{else}}<span class="muted">belum ada</span>{{end}}
+    {{with .Final}}<span class="chip ok">Keputusan akhir {{.Level}}</span>{{end}}</div>
+</div>{{end}}
+</div>
+{{end}}

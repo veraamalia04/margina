@@ -1,0 +1,11 @@
+{{define "content"}}
+<h1 class="title">Halo, {{.User.Name}}</h1>
+<p class="lead">Kamu mengatur akun di Margina. Ini isi buku saat ini:</p>
+<ul class="ledger">
+  <li><span class="k">Dosen</span><span class="v">{{.Data.Dosen}}</span></li>
+  <li><span class="k">Mahasiswa</span><span class="v">{{.Data.Mahasiswa}}</span></li>
+  <li><span class="k">Tugas</span><span class="v">{{.Data.Tugas}}</span></li>
+  <li><span class="k">Respons masuk</span><span class="v">{{.Data.Respons}}</span></li>
+</ul>
+<p style="margin-top:var(--baris)"><a class="btn" href="/admin/users">Kelola akun</a></p>
+{{end}}

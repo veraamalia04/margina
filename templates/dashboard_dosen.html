@@ -1,0 +1,18 @@
+{{define "content"}}
+<h1 class="title">Halo, {{.User.Name}}</h1>
+<ul class="ledger">
+  <li><span class="k">Tugas</span><span class="v">{{.Data.Tugas}}</span></li>
+  <li><span class="k">Respons masuk</span><span class="v">{{.Data.Respons}}</span></li>
+  <li><span class="k">Butir yang belum kamu nilai</span><span class="v">{{.Data.BelumDinilai}}</span></li>
+  <li><span class="k">Butir menunggu keputusan akhir</span><span class="v">{{.Data.PerluKeputusan}}</span></li>
+</ul>
+<div class="sec">
+  <div class="row between"><h2>Tugas kamu</h2><a class="btn sm" href="/dosen/assignments/new">Buat tugas</a></div>
+  <div class="list" style="margin-top:10px">
+  {{range .Data.Rows}}<div class="item">
+    <div><a class="t" href="/dosen/assignments/{{.A.ID}}/responses">{{.A.Title}}</a><div class="small muted">{{len .A.Indicators}} indikator, {{.NResponses}} respons</div></div>
+    <a class="btn alt sm" href="/dosen/assignments/{{.A.ID}}/responses">Buka</a></div>
+  {{else}}<div>Belum ada tugas. Buat tugas pertama untuk mulai mengumpulkan respons.</div>{{end}}
+  </div>
+</div>
+{{end}}

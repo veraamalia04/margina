@@ -1,0 +1,12 @@
+{{define "content"}}
+<h1 class="title">{{if .Data.IsNew}}Tugas baru{{else}}Ubah tugas{{end}}</h1>
+{{template "errors" .Data.Errors}}
+<form method="post" action="{{if .Data.IsNew}}/dosen/assignments{{else}}/dosen/assignments/{{.Data.A.ID}}{{end}}" class="stack" style="max-width:720px">
+  {{template "csrf" .CSRF}}
+  <label class="f">Judul<input name="title" value="{{.Data.A.Title}}"></label>
+  <label class="f">Deskripsi singkat<textarea name="description" rows="2">{{.Data.A.Description}}</textarea></label>
+  <label class="f">Perintah untuk mahasiswa <span class="hint">apa yang harus mereka tulis</span><textarea name="prompt" rows="4">{{.Data.A.Prompt}}</textarea></label>
+  <label class="f">Batas panjang respons <span class="hint">karakter, 200 sampai 20000</span><input name="max_chars" type="number" value="{{.Data.A.MaxChars}}" style="max-width:180px"></label>
+  <div class="row"><button class="btn">Simpan tugas</button><a class="btn alt" href="/dosen/assignments">Batal</a></div>
+</form>
+{{end}}

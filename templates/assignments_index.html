@@ -1,0 +1,10 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">Tugas</h1><a class="btn sm" href="/dosen/assignments/new">Buat tugas</a></div>
+<div class="list">
+{{range .Data}}<div class="item">
+  <div><a class="t" href="/dosen/assignments/{{.A.ID}}">{{.A.Title}}</a>
+    <div class="small muted">{{len .A.Indicators}} indikator, {{len .A.Outputs}} output AI, {{.NResponses}} respons</div></div>
+  <div class="row"><a class="btn alt sm" href="/dosen/assignments/{{.A.ID}}/responses">Respons</a><a class="btn alt sm" href="/dosen/assignments/{{.A.ID}}/comparison">Perbandingan</a></div>
+</div>{{else}}<div>Belum ada tugas. Buat tugas pertama untuk mulai.</div>{{end}}
+</div>
+{{end}}

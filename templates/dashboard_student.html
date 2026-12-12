@@ -1,0 +1,13 @@
+{{define "content"}}
+<h1 class="title">Hai, {{.User.Name}}</h1>
+<p class="lead">Latihannya sederhana: baca jawaban AI, periksa, cari kelemahannya, lalu tulis kesimpulanmu sendiri.</p>
+<h2>Tugasmu <span class="muted small" style="font-weight:400">{{.Data.Done}} dari {{.Data.Total}} sudah dikirim</span></h2>
+<div class="list" style="margin-top:10px">
+{{range .Data.Rows}}<div class="item">
+  <div><span class="t">{{.A.Title}}</span>{{if .A.Description}}<div class="small muted">{{.A.Description}}</div>{{end}}</div>
+  {{if .ResponseID}}<a class="btn alt sm" href="/mahasiswa/responses/{{.ResponseID}}">Lihat hasil</a>
+  {{else if .Ready}}<a class="btn sm" href="/mahasiswa/assignments/{{.A.ID}}">Kerjakan</a>
+  {{else}}<span class="chip gray">Belum dibuka dosen</span>{{end}}
+</div>{{else}}<div>Belum ada tugas dari dosen.</div>{{end}}
+</div>
+{{end}}

@@ -1,0 +1,16 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">Akun</h1><a class="btn sm" href="/admin/users/new">Tambah akun</a></div>
+<div class="scroll"><table class="tbl">
+  <thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Kode partisipan</th><th></th></tr></thead>
+  <tbody>
+  {{range .Data}}<tr>
+    <td><b>{{.Name}}</b></td><td>{{.Email}}</td>
+    <td><span class="chip {{if eq .Role "admin"}}bad{{else if eq .Role "dosen"}}warn{{else}}ok{{end}}">{{.Role}}</span></td>
+    <td>{{.Code}}</td>
+    <td class="nowrap" style="text-align:right">
+      <a class="btn alt sm" href="/admin/users/{{.ID}}/edit">Ubah</a>
+      <form style="display:inline" method="post" action="/admin/users/{{.ID}}/delete" onsubmit="return confirm('Hapus akun ini?')">{{template "csrf" $.CSRF}}<button class="btn red sm">Hapus</button></form>
+    </td></tr>{{end}}
+  </tbody>
+</table></div>
+{{end}}

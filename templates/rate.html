@@ -1,0 +1,18 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">Nilai respons {{.Data.R.Code}}</h1><a class="btn alt sm" href="/dosen/assignments/{{.Data.A.ID}}/responses">Kembali ke daftar</a></div>
+<div class="slip">Hasil sistem sengaja disembunyikan di halaman ini supaya penilaianmu tidak terpengaruh.</div>
+{{template "errors" .Data.Errors}}
+<h2 class="sec">Tulisan mahasiswa</h2>
+<div class="paper" style="margin-top:6px">{{.Data.R.Content}}</div>
+<form method="post" action="/dosen/responses/{{.Data.R.ID}}/rate" class="stack sec" data-busy>
+  {{template "csrf" .CSRF}}
+  {{$mine := .Data.Mine}}
+  {{range .Data.A.Indicators}}{{$id := .ID}}<fieldset>
+    <legend>{{.Name}}</legend>
+    {{range $i, $d := .Levels}}<label class="choice l{{$i}}">
+      <input type="radio" name="level_{{$id}}" value="{{$i}}" {{if chosen $mine $id $i}}checked{{end}}>
+      <span><b>{{$i}}.</b> {{$d}}</span></label>{{end}}
+  </fieldset>{{end}}
+  <div><button class="btn">Simpan penilaian</button></div>
+</form>
+{{end}}

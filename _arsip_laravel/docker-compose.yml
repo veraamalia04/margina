@@ -1,0 +1,57 @@
+# Menjalankan seluruh prototipe: docker compose up --build
+# Prasyarat: folder web/ sudah dibuat dengan ./setup.sh
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: vera
+      MYSQL_USER: vera
+      MYSQL_PASSWORD: vera
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  nlp:
+    build:
+      context: ./nlp
+      args:
+        WITH_EMBEDDING: "0"   # ganti "1" untuk memasang sentence-transformers (metode embedding)
+    ports:
+      - "8001:8000"
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/app.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      nlp:
+        condition: service_started
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: vera
+      DB_USERNAME: vera
+      DB_PASSWORD: vera
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+      NLP_URL: http://nlp:8000
+      SEED_DEMO: "1"
+    volumes:
+      - ./web:/app
+    ports:
+      - "8000:8000"
+
+volumes:
+  dbdata:

@@ -1,0 +1,59 @@
+{{define "content"}}
+<h1 class="title">{{.Data.Title}}</h1>
+{{template "atabs" dict "ID" .Data.ID "On" "soal"}}
+<p class="small muted" style="margin-top:-8px">Batas respons {{.Data.MaxChars}} karakter. <a href="/dosen/assignments/{{.Data.ID}}/edit">Ubah judul dan perintah</a></p>
+{{if .Data.Description}}<p>{{.Data.Description}}</p>{{end}}
+{{if .Data.Prompt}}<div class="note"><b>Perintah untuk mahasiswa</b><br>{{.Data.Prompt}}</div>{{end}}
+
+<section class="sec"><h2>Output AI</h2>
+<p class="lead">Jawaban AI yang dievaluasi mahasiswa.</p>
+<div class="list">
+{{range .Data.Outputs}}<div>
+  <div class="row between"><b>{{.Title}}</b>
+  <form method="post" action="/dosen/assignments/{{$.Data.ID}}/outputs/{{.ID}}/delete" onsubmit="return confirm('Hapus output AI ini?')">{{template "csrf" $.CSRF}}<button class="link small">Hapus</button></form></div>
+  <div class="paper" style="margin-top:6px">{{.Content}}</div></div>
+{{else}}<div class="muted">Belum ada output AI. Tambahkan satu supaya mahasiswa punya bahan untuk dievaluasi.</div>{{end}}
+</div>
+<details style="margin-top:var(--baris)"><summary>Tambah output AI</summary>
+<form method="post" action="/dosen/assignments/{{.Data.ID}}/outputs" class="stack" style="margin-top:10px;max-width:720px">
+  {{template "csrf" .CSRF}}
+  <label class="f">Judul<input name="title"></label>
+  <label class="f">Isi output AI<textarea name="content" rows="6"></textarea></label>
+  <div><button class="btn sm">Tambah output</button></div>
+</form></details></section>
+
+<section class="sec">
+<div class="row between"><h2>Indikator dan rubrik, skala 0 sampai 2</h2>
+<form method="post" action="/dosen/assignments/{{.Data.ID}}/reanalyze" onsubmit="return confirm('Jalankan ulang analisis untuk semua respons tugas ini?')">{{template "csrf" .CSRF}}<button class="btn alt sm">Analisis ulang semua respons</button></form></div>
+<p class="lead">Kata kunci membantu sistem mengenali bukti. Setelah mengubah rubrik, analisis ulang agar hasil lama ikut diperbarui.</p>
+<div class="list">
+{{range .Data.Indicators}}<div>
+  <form method="post" action="/dosen/assignments/{{$.Data.ID}}/indicators/{{.ID}}" class="stack">
+    {{template "csrf" $.CSRF}}
+    <label class="f">Nama indikator<input name="name" value="{{.Name}}"></label>
+    <label class="f">Kata kunci <span class="hint">pisahkan dengan koma</span><input name="keywords" value="{{join .Keywords ", "}}"></label>
+    <div class="grid g3">
+      <label class="f"><span class="swatch l0"></span>Tingkat 0, belum tampak<textarea name="level0" rows="3">{{index .Levels 0}}</textarea></label>
+      <label class="f"><span class="swatch l1"></span>Tingkat 1, berkembang<textarea name="level1" rows="3">{{index .Levels 1}}</textarea></label>
+      <label class="f"><span class="swatch l2"></span>Tingkat 2, kuat<textarea name="level2" rows="3">{{index .Levels 2}}</textarea></label>
+    </div>
+    <div class="row"><button class="btn sm">Simpan indikator</button></div>
+  </form>
+  <form method="post" action="/dosen/assignments/{{$.Data.ID}}/indicators/{{.ID}}/delete" onsubmit="return confirm('Hapus indikator ini?')" style="margin-top:6px">{{template "csrf" $.CSRF}}<button class="link small">Hapus indikator ini</button></form>
+</div>{{else}}<div class="muted">Belum ada indikator. Mahasiswa baru bisa mengerjakan setelah ada minimal satu indikator.</div>{{end}}
+</div>
+<details style="margin-top:var(--baris)"><summary>Tambah indikator</summary>
+<form method="post" action="/dosen/assignments/{{.Data.ID}}/indicators" class="stack" style="margin-top:10px">
+  {{template "csrf" .CSRF}}
+  <label class="f">Nama indikator<input name="name"></label>
+  <label class="f">Kata kunci <span class="hint">pisahkan dengan koma</span><input name="keywords"></label>
+  <div class="grid g3">
+    <label class="f"><span class="swatch l0"></span>Tingkat 0<textarea name="level0" rows="3"></textarea></label>
+    <label class="f"><span class="swatch l1"></span>Tingkat 1<textarea name="level1" rows="3"></textarea></label>
+    <label class="f"><span class="swatch l2"></span>Tingkat 2<textarea name="level2" rows="3"></textarea></label>
+  </div>
+  <div><button class="btn sm">Tambah indikator</button></div>
+</form></details></section>
+
+<form method="post" action="/dosen/assignments/{{.Data.ID}}/delete" onsubmit="return confirm('Hapus tugas beserta SEMUA respons dan penilaiannya? Ini tidak bisa dibatalkan.')" style="margin-top:calc(var(--baris)*2)">{{template "csrf" .CSRF}}<button class="btn red sm">Hapus tugas ini</button></form>
+{{end}}

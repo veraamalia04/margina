@@ -1,0 +1,33 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">{{.Data.A.Title}}</h1><a class="btn alt sm" href="/mahasiswa/assignments">Semua tugas</a></div>
+{{if .Data.A.Description}}<p class="lead">{{.Data.A.Description}}</p>{{end}}
+<div class="grid g2">
+  <section>
+    <h2>Baca jawaban AI ini</h2>
+    {{range .Data.A.Outputs}}<div style="margin-top:10px"><b>{{.Title}}</b><div class="paper" style="margin-top:4px">{{.Content}}</div></div>{{else}}<div class="muted" style="margin-top:10px">Dosen belum menambahkan jawaban AI untuk dievaluasi.</div>{{end}}
+  </section>
+  <section>
+    <h2>Tulis evaluasimu</h2>
+    {{if .Data.A.Prompt}}<div class="note" style="margin:10px 0 var(--baris)">{{.Data.A.Prompt}}</div>{{end}}
+    <p class="small muted">Sebut apa yang kamu periksa, kelemahan yang kamu temukan, pertanyaan atau alternatif yang kamu ajukan, dan kesimpulanmu sendiri beserta alasannya.</p>
+    {{template "errors" .Data.Errors}}
+    {{if .Data.ResponseID}}<div class="slip ok">Kamu sudah mengirim jawaban. <a href="/mahasiswa/responses/{{.Data.ResponseID}}">Lihat hasil</a></div>
+    {{else if not .Data.A.Indicators}}<div class="slip warn">Tugas ini belum siap dikerjakan. Dosen belum menambahkan indikator penilaian.</div>
+    {{else}}
+    <form method="post" action="/mahasiswa/assignments/{{.Data.A.ID}}/response" class="stack" id="f" data-busy onsubmit="return confirm('Kirim sekarang? Setelah terkirim, jawaban tidak bisa diubah.')">
+      {{template "csrf" .CSRF}}
+      <label class="f">Jawabanmu
+        <textarea name="content" id="t" rows="11" maxlength="{{.Data.A.MaxChars}}" class="kertas-tulis" placeholder="Tulis dengan kata-katamu sendiri.">{{.Data.Content}}</textarea></label>
+      <div class="row between small"><span id="c" aria-live="polite">0 dari {{.Data.A.MaxChars}} karakter</span><span id="w">0 kata</span></div>
+      <div><button class="btn">Kirim dan lihat hasil</button></div>
+    </form>
+    <script>
+    (function(){var t=document.getElementById('t'),c=document.getElementById('c'),w=document.getElementById('w'),max={{.Data.A.MaxChars}};
+    function u(){var n=Array.from(t.value).length;c.textContent=n+' dari '+max+' karakter';c.style.color=n>max?'#c81e3a':n>max*.9?'#8a5a00':'';c.style.fontWeight=n>max*.9?'700':'';
+    var k=t.value.trim()?t.value.trim().split(/\s+/).length:0;w.textContent=k+' kata';}
+    t.addEventListener('input',u);u();})();
+    </script>
+    {{end}}
+  </section>
+</div>
+{{end}}

@@ -1,0 +1,31 @@
+{{define "content"}}
+<div class="row between title"><h1 style="border:0">Hasil analisismu</h1><a class="btn alt sm" href="/mahasiswa/assignments">Semua tugas</a></div>
+<p class="small muted">{{.Data.A.Title}}. Kode partisipan {{.Data.Resp.Code}}.</p>
+
+<div class="nilai" style="--n:{{.Data.Marks}}">
+  <div class="skorwrap"><div class="skor" aria-label="Skor {{.Data.Total}} dari {{.Data.Max}}">{{.Data.Total}}/{{.Data.Max}}</div>{{if ge .Data.Pct 50}}<svg class="st" aria-hidden="true"><use href="#bintang"/></svg>{{end}}</div>
+  <div><div class="komentar">{{.Data.Headline}}</div><div class="small muted" style="margin-top:2px">{{.Data.Sub}}</div></div>
+</div>
+
+<div class="hasil" style="--n:{{.Data.Marks}}">
+  <section>
+    <h2>Tulisanmu, setelah diperiksa</h2>
+    <p class="small muted">Bagian yang disorot adalah kalimat yang dipakai sistem sebagai bukti. Huruf di lingkaran menunjuk aspeknya.</p>
+    <div class="paper">{{highlight .Data.Resp.Content .Data.Resp.Analyses .Data.A.Indicators}}</div>
+  </section>
+  <section>
+    <h2>Catatan di pinggir</h2>
+    <p class="small muted">Ini umpan balik otomatis dan bisa berbeda dari penilaian dosen. Anggap sebagai cermin, bukan vonis.</p>
+    {{range .Data.Results}}{{$r := .}}<div class="catatan">
+      <span class="tg big">{{tag $.Data.A.Indicators .Ind.ID}}</span>
+      <div>
+        <div class="nm">{{.Ind.Name}}</div>
+        {{with .Analysis}}<span class="chip l{{.Level}}">{{levelLabel .Level}}</span>
+          {{if lt .Level 2}}<div class="tulis">Supaya naik tingkat: {{$r.Next}}</div>
+          {{else}}<div class="tulis">Sudah di tingkat tertinggi. Pertahankan.</div>{{end}}
+        {{else}}<span class="chip gray">belum dianalisis</span>{{end}}
+      </div>
+    </div>{{end}}
+  </section>
+</div>
+{{end}}

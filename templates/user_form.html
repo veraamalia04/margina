@@ -1,0 +1,17 @@
+{{define "content"}}
+<h1 class="title">{{if .Data.IsNew}}Akun baru{{else}}Ubah akun{{end}}</h1>
+{{template "errors" .Data.Errors}}
+<form method="post" action="{{if .Data.IsNew}}/admin/users{{else}}/admin/users/{{.Data.User.ID}}{{end}}" class="stack" style="max-width:460px">
+  {{template "csrf" .CSRF}}
+  <label class="f">Nama<input name="name" value="{{.Data.User.Name}}"></label>
+  <label class="f">Email<input name="email" type="email" value="{{.Data.User.Email}}"></label>
+  <label class="f">Peran
+    <select name="role">{{$r := .Data.User.Role}}
+      <option value="mahasiswa" {{if eq $r "mahasiswa"}}selected{{end}}>mahasiswa</option>
+      <option value="dosen" {{if eq $r "dosen"}}selected{{end}}>dosen</option>
+      <option value="admin" {{if eq $r "admin"}}selected{{end}}>admin</option>
+    </select></label>
+  <label class="f">Kata sandi <span class="hint">{{if .Data.IsNew}}minimal 8 karakter{{else}}kosongkan bila tidak diubah{{end}}</span><input name="password" type="password" autocomplete="new-password"></label>
+  <div class="row"><button class="btn">Simpan akun</button><a class="btn alt" href="/admin/users">Batal</a></div>
+</form>
+{{end}}
